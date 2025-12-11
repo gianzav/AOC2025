@@ -36,7 +36,10 @@ solve1 moves = solve1' moves 50 0
 
 moveZeroes :: Move -> Position -> (Position, Integer)
 moveZeroes m@(Move dir shift) start
+  -- Ending at 0 after turning left
   | start > 0 && end == 0 = (move m start, 1)
+  -- Ending 'below' 0 after turning left, starting from a nonzero position.
+  -- then for sure we passed over 0 once.
   | start > 0 && end < 0 = (move m start, (abs end `div` 100) + 1)
   | otherwise = (move m start, abs end `div` 100)
     where end = start+shift*dir
