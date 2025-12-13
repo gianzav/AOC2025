@@ -1,3 +1,4 @@
+module Day1.Day1 where
 import Prelude hiding (Left, Right)
 
 solve :: FilePath -> IO ()
