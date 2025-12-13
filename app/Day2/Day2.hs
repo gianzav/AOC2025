@@ -17,8 +17,8 @@ solve :: FilePath -> IO ()
 solve file = do
   input <- readFile file
   let parsed = map parseRange $ wordsWhen (== ',') input
-  print $ "Fast solve 1 " ++ (show $ solve1' parsed)
-  print $ "Slow solve 1 " ++ (show $ solve1 parsed)
+  putStrLn $ "Fast solve 1 " ++ (show $ solve1' parsed)
+  putStrLn $ "Slow solve 1 " ++ (show $ solve1 parsed)
   -- print $ "Slow solve 2 " ++ (show $ solve2 parsed)
 
 type Start = Integer
